@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Allow `hotdata>=0.9.0,<0.17` (was `<0.13`); suite run against 0.9, 0.12, 0.13, 0.14, 0.15 and 0.16.
 
 
 ## [0.14.1] - 2026-10-01
