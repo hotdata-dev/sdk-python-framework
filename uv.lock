@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.10"
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
@@ -77,7 +77,7 @@ name = "exceptiongroup"
 version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz", hash = "sha256:8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219", size = 30371, upload-time = "2025-11-21T23:01:54.787Z" }
 wheels = [
@@ -86,7 +86,7 @@ wheels = [
 
 [[package]]
 name = "hotdata"
-version = "0.16.0"
+version = "0.16.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
@@ -94,9 +94,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f5/67/0e92f3e1cc0a77e1749b464d9b40cfbbd5c3b407a5deb3c887566ec92fcf/hotdata-0.16.0.tar.gz", hash = "sha256:63dc99f4b21b934b0634ba93eaf05c12788fb7aae7f0438bf6a3eaae33c1120f", size = 252310, upload-time = "2026-12-18T17:28:28.667Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a7/81/225321e6473a63c7e67d13501bf388ec152fe2ff1adbad2abdd07bd133dd/hotdata-0.16.1.tar.gz", hash = "sha256:8588c81da687b4fd4128d82a65f9aaefc6ea59c3209ec8f23b3e21d2881ec2c6", size = 252766, upload-time = "2026-12-22T22:48:11.383Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b8/a3/a0dc56bc683de2247fbff9f64aa0ab599ad89a954470ee555f40c5380004/hotdata-0.16.0-py3-none-any.whl", hash = "sha256:bac4aba0a83ca387b5321d9afcc005efbd500221f205cfde365255334fa69a54", size = 362969, upload-time = "2026-12-18T17:28:27.3Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/45/3037a10f9f23e5a47d8b489c93a27071e56bc1e5a3a20ea49f05b438026c/hotdata-0.16.1-py3-none-any.whl", hash = "sha256:2002730319002aab9ffb7b21ce7da33dcc0c2e34e918f61a72be1433de8f9c66", size = 363351, upload-time = "2026-12-22T22:48:09.591Z" },
 ]
 
 [[package]]
@@ -467,10 +467,10 @@ resolution-markers = [
     "python_full_version < '3.11'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "python-dateutil", marker = "python_full_version < '3.11'" },
-    { name = "pytz", marker = "python_full_version < '3.11'" },
-    { name = "tzdata", marker = "python_full_version < '3.11'" },
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" } },
+    { name = "python-dateutil" },
+    { name = "pytz" },
+    { name = "tzdata" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/33/01/d40b85317f86cf08d853a4f495195c73815fdf205eef3993821720274518/pandas-2.3.3.tar.gz", hash = "sha256:e05e1af93b977f7eafa636d043f9f94c7ee3ac81af99c13508215942e64c993b", size = 4495223, upload-time = "2025-09-29T23:34:51.853Z" }
 wheels = [
@@ -539,9 +539,9 @@ resolution-markers = [
     "python_full_version >= '3.11' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.4.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "python-dateutil", marker = "python_full_version >= '3.11'" },
-    { name = "tzdata", marker = "(python_full_version >= '3.11' and sys_platform == 'emscripten') or (python_full_version >= '3.11' and sys_platform == 'win32')" },
+    { name = "numpy", version = "2.4.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "python-dateutil" },
+    { name = "tzdata", marker = "sys_platform == 'emscripten' or sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/f8/87/4341c6252d1c47b08768c3d25ac487362bf403f0313ddae4a2a26c9b1b4c/pandas-3.0.3.tar.gz", hash = "sha256:696a4a00a2a2a35d4e5deb3fc946641b96c944f02230e4f76137fe35d806c4fc", size = 4651414, upload-time = "2026-05-11T18:54:29.21Z" }
 wheels = [
