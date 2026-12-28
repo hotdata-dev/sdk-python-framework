@@ -1,0 +1,77 @@
+name: Test publish action bumps (throwaway)
+
+on:
+  push:
+    branches: ["test/publish-action-bumps"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - id: sums
+        run: echo "sums=$(cd dist && sha256sum * | base64 -w0)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+    outputs:
+      sums: ${{ steps.sums.outputs.sums }}
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - name: Verify files survived the round trip
+        env:
+          SUMS: ${{ needs.build.outputs.sums }}
+        run: |
+          set -euo pipefail
+          ls -l dist
+          echo "$SUMS" | base64 -d > /tmp/sums
+          (cd dist && sha256sum -c /tmp/sums)
+          test "$(ls dist | wc -l)" = "$(wc -l < /tmp/sums)"
+      - name: Start a local package index
+        id: idx
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pypiserver
+          mkdir -p /tmp/pkgs
+          nohup /tmp/v/bin/pypi-server run -i 0.0.0.0 -p 8080 -P . -a . /tmp/pkgs > /tmp/idx.log 2>&1 &
+          sleep 3
+          ip=$(hostname -I | awk '{print $1}')
+          curl -fsS "http://$ip:8080/simple/" >/dev/null
+          echo "url=http://$ip:8080/" >> "$GITHUB_OUTPUT"
+      - name: Publish to the local index
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          user: dummy
+          password: dummy
+          repository-url: ${{ steps.idx.outputs.url }}
+          attestations: false
+          verbose: true
+      - name: Verify the index received the same files
+        run: |
+          set -euo pipefail
+          ls -l /tmp/pkgs
+          (cd /tmp/pkgs && sha256sum -c /tmp/sums)
+      - name: Load the trusted publishing and attestation modules
+        run: |
+          set -euo pipefail
+          img=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep -i pypi-publish | head -1)
+          echo "image: $img"
+          docker run --rm --entrypoint python "$img" -c "import sigstore, pypi_attestations, id, twine; from sigstore.sign import SigningContext; from sigstore.oidc import IdentityToken; print(sigstore.__version__, twine.__version__)"
+          docker run --rm --entrypoint sh "$img" -c "ls /app; python -m pip check"
